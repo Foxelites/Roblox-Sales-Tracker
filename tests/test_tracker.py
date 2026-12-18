@@ -67,7 +67,7 @@ class TestConfig(unittest.TestCase):
                         "ROBLOX_GROUP_IDS=111111, 222222, 111111, 333333",
                         "ROBLOX_GROUP_NAMES=111111:Alpha Store, 333333:Gamma Goods",
                         'ROBLOX_COOKIE=".ROBLOSECURITY=_|WARNING:-DO-NOT-SHARE|abc"',
-                        "BARK_URL=https://api.day.app/mykey/",
+                        "BARK_URL=https://api.day.app/mykey/title/body?sound=minuet",
                         "BARK_SOUND=bell",
                         "BARK_VOLUME=5",
                         "POLL_INTERVAL_SECONDS=5",

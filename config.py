@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -35,6 +36,33 @@ def _parse_int(value: str, default: int, minimum: int | None = None, maximum: in
     if maximum is not None and parsed > maximum:
         parsed = maximum
     return parsed
+
+
+def _normalize_bark_url(raw_url: str) -> str:
+    """Strip placeholder path segments (e.g. /title/body) copied from the Bark app."""
+    cleaned = raw_url.strip().rstrip("/")
+    if not cleaned:
+        return ""
+    parsed = urllib.parse.urlsplit(cleaned)
+    if not parsed.scheme or not parsed.netloc:
+        return cleaned
+
+    segments = [seg for seg in parsed.path.split("/") if seg]
+    if not segments:
+        return cleaned
+
+    if parsed.netloc.lower() == "api.day.app":
+        base_path = f"/{segments[0]}"
+        return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, base_path, "", ""))
+
+    lower_segs = [seg.lower() for seg in segments]
+    if len(segments) >= 3 and lower_segs[-3:] == ["title", "subtitle", "body"]:
+        segments = segments[:-3]
+    elif len(segments) >= 2 and lower_segs[-2:] == ["title", "body"]:
+        segments = segments[:-2]
+
+    base_path = "/" + "/".join(segments)
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, base_path, "", ""))
 
 
 def _parse_group_ids(raw: str) -> tuple[str, ...]:
@@ -127,7 +155,7 @@ class Config:
                 minimum=10,
                 maximum=3600,
             ),
-            bark_url=os.environ.get("BARK_URL", "").strip().rstrip("/"),
+            bark_url=_normalize_bark_url(os.environ.get("BARK_URL", "")),
             bark_sound=os.environ.get("BARK_SOUND", "").strip(),
             bark_group=os.environ.get("BARK_GROUP", "Sales").strip() or "Sales",
             bark_level=os.environ.get("BARK_LEVEL", "timeSensitive").strip() or "timeSensitive",
