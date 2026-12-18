@@ -4,13 +4,13 @@ Lightweight, zero-dependency Python tracker that monitors Roblox community (grou
 
 ## Features
 
-- **Instant Alerts:** Sends clean, Shopify-style sale alerts (`Roblox` — `<Group Name> has a new order: <Item Name>`) to **iPhone (Bark)** and **Discord** (with item links and Discord thumbnails).
+- **Instant Alerts:** Sends clean, Shopify-style sale alerts (`Roblox` - `<Group Name> has a new order: <Item Name>`) to **iPhone (Bark)** and **Discord** (with item links and Discord thumbnails).
 - **Unlimited Groups:** Track one group or as many Roblox communities as you want in a single `.env` (`ROBLOX_GROUP_IDS=111,222,333`), with each group's name automatically fetched from Roblox.
 - **Custom iPhone Ringtone & Volume:** Supports Bark custom sounds (`BARK_SOUND`), time-sensitive notifications, and critical alerts (`BARK_VOLUME`).
 - **No Notification Floods:** Uses SQLite (`data/sales.db`) to deduplicate sales. On first run, restart, or reconnect, missed backlog sales are recorded silently without spamming your phone.
 - **Cookie Expiration Alerts:** Automatically alerts you (with a 6-hour cooldown) if Roblox returns HTTP 401/403 so you know when to refresh your cookie, and sends a recovery alert once fixed.
 - **Rate-Limit Aware:** Respects Roblox HTTP 429 `Retry-After` headers and backs off cleanly on transient network errors.
-- **Zero Dependencies:** Uses only the Python 3.10+ standard library — no `pip install` required.
+- **Zero Dependencies:** Uses only the Python 3.10+ standard library, no `pip install` required.
 
 ---
 
@@ -32,7 +32,7 @@ Instead:
 1. Create a fresh **alt account** with no Robux or valuable items.
 2. Add the alt to your Roblox community in a custom role with **only** the **View group funds** (revenue/sales) permission enabled.
 3. Grab the `.ROBLOSECURITY` cookie from that alt account (ideally in an incognito window, then close the window without clicking "Log Out" so the session stays valid).
-4. Keep your `.env` file private — it is ignored by `.gitignore` and `.dockerignore`.
+4. Keep your `.env` file private (it is ignored by `.gitignore` and `.dockerignore`).
 
 ---
 
@@ -60,8 +60,8 @@ copy .env.example .env
 ```
 
 Open `.env` in any text editor and fill in:
-- `ROBLOX_GROUP_IDS` — One or more comma-separated numeric group IDs from your Roblox community URLs (`https://www.roblox.com/communities/<ID>/...`), e.g. `123456789` or `123456789,987654321`.
-- `ROBLOX_COOKIE` — The `.ROBLOSECURITY` cookie from your read-only alt account (make sure the alt is in every group you list with **View group funds** enabled).
+- `ROBLOX_GROUP_IDS`: One or more comma-separated numeric group IDs from your Roblox community URLs (`https://www.roblox.com/communities/<ID>/...`), e.g. `123456789` or `123456789,987654321`.
+- `ROBLOX_COOKIE`: The `.ROBLOSECURITY` cookie from your read-only alt account (make sure the alt is in every group you list with **View group funds** enabled).
 - At least one notification target (`BARK_URL` and/or `DISCORD_WEBHOOK_URL`).
 
 ### 3. Set up notification targets
@@ -114,7 +114,7 @@ See the instructions at the top of [`roblox-sales-tracker.service`](roblox-sales
 | `BARK_SOUND` | No | *(empty)* | Bark ringtone name |
 | `BARK_GROUP` | No | `Sales` | iOS notification group name |
 | `BARK_LEVEL` | No | `timeSensitive` | Bark delivery level: `active`, `timeSensitive`, or `critical` |
-| `BARK_VOLUME` | No | *(empty)* | Optional volume `0`–`10` (forces `level=critical` when set) |
+| `BARK_VOLUME` | No | *(empty)* | Optional volume `0-10` (forces `level=critical` when set) |
 | `DISCORD_WEBHOOK_URL` | One of Bark/Discord | *(empty)* | Discord webhook URL |
 | `MIN_ROBUX_ALERT` | No | `0` | Only alert for sales with at least this much net Robux |
 | `MAX_ALERT_AGE_MINUTES` | No | `2` | Silently skip alerting sales older than N minutes (`0` disables) |

@@ -65,7 +65,7 @@ def run_poll_cycle(
     """Run one poll cycle for client.group_id. Returns the number of newly notified sales."""
     group_id = client.group_id
     if not db.is_seeded(group_id):
-        logger.info("First run for community %s — indexing existing sales silently...", group_id)
+        logger.info("First run for community %s, indexing existing sales silently...", group_id)
         initial_sales, _ = client.fetch_sales_page(limit=25)
         for sale in initial_sales:
             db.record_sale(sale)
@@ -234,7 +234,7 @@ def run_forever(config: Config, once: bool = False) -> int:
 
     def handle_signal(signum: int, _frame: object) -> None:
         nonlocal stop_requested
-        logger.info("Received signal %d — shutting down cleanly...", signum)
+        logger.info("Received signal %d, shutting down cleanly...", signum)
         stop_requested = True
 
     signal.signal(signal.SIGINT, handle_signal)
@@ -318,7 +318,7 @@ def run_forever(config: Config, once: bool = False) -> int:
                     needs_silent_sync.add(group_id)
                     backoff = min(300, config.poll_interval_seconds * min(consecutive_errors[group_id], 4))
                     logger.warning(
-                        "[%s] Transient Roblox API error (attempt %d): %s — retrying in %ds",
+                        "[%s] Transient Roblox API error (attempt %d): %s (retrying in %ds)",
                         group_id,
                         consecutive_errors[group_id],
                         exc,
