@@ -1,0 +1,26 @@
+# Systemd service template for running directly on a Linux server without Docker.
+# 1. Copy this folder to /opt/roblox-sales-tracker
+# 2. Create /opt/roblox-sales-tracker/.env from .env.example
+# 3. Replace User=ubuntu below with your Linux username
+# 4. Enable and start:
+#      sudo cp roblox-sales-tracker.service /etc/systemd/system/
+#      sudo systemctl daemon-reload
+#      sudo systemctl enable --now roblox-sales-tracker
+#      sudo journalctl -u roblox-sales-tracker -f
+
+[Unit]
+Description=Roblox Community Sales Tracker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/roblox-sales-tracker
+ExecStart=/usr/bin/python3 /opt/roblox-sales-tracker/tracker.py
+Restart=always
+RestartSec=15
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

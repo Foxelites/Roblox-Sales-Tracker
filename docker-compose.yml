@@ -1,0 +1,9 @@
+services:
+  roblox-sales-tracker:
+    build: .
+    container_name: roblox-sales-tracker
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data

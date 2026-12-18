@@ -1,0 +1,11 @@
+.env
+.git
+.gitignore
+data/
+tests/
+__pycache__/
+*.pyc
+*.db
+README.md
+LICENSE
+roblox-sales-tracker.service
